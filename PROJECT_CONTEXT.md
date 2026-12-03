@@ -16,6 +16,8 @@ The programme is **not approved or live**. Keep the distinction between confirme
 
 This is a working prototype, not an operational YSWS. It does not verify Hackatime hours, calculate Weighted Projects or LOLBite, run a shop, fulfil orders, or submit projects to Ari/Unified. Preview review decisions are non-binding.
 
+LOLBite is proposed shop credit, not cash. The handbook proposes 10 LOLBite per approved hour and a nominal shop value of 10 LOLBite = $5; both require sponsor approval. Never calculate or display an earned balance from self-reported or merely preview-approved hours. The dashboard shows no balance until an approved reward ledger exists.
+
 ## Stack and commands
 
 - Next.js 15, React 19, TypeScript, NextAuth 4, Prisma 6, PostgreSQL, Zod.

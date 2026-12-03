@@ -39,7 +39,6 @@ export default async function Dashboard() {
         </div>
         <div className="dash-heading-side">
           <div className="status-chip"><i />{session.user.eligible === true ? "HACK CLUB ELIGIBLE" : session.user.eligible === false ? "NOT MARKED ELIGIBLE" : "ELIGIBILITY UNCONFIRMED"}</div>
-          <div className="dashboard-mascot" aria-hidden="true"><span className="mascot-label">MEME.EXE</span><div className="mascot-face"><i /><i /><b /></div><span className="mascot-orbit">LOL</span><span className="mascot-base">IDEA → THING</span></div>
         </div>
       </section>
 
@@ -47,6 +46,7 @@ export default async function Dashboard() {
         <article><small>YOUR PROJECTS</small><strong>{String(projects.length).padStart(2, "0")}</strong><span>Saved in your workbench</span></article>
         <article><small>IN REVIEW</small><strong>{String(inReview).padStart(2, "0")}</strong><span>Waiting for preview feedback</span></article>
         <article><small>FEEDBACK READY</small><strong>{String(feedbackReady).padStart(2, "0")}</strong><span>Changes requested</span></article>
+        <article className="currency-stat"><small>LOLBITE BALANCE</small><div className="currency-amount"><span className="currency-token" aria-hidden="true">L</span><strong>—</strong><span>LOLBite</span></div><span>Not issued in this preview.</span><small>Proposed rate: 10 per approved hour.</small></article>
       </section>
 
       <section className="dash-layout">
