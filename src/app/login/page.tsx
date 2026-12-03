@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { SignInButton } from "@/components/sign-in";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const session = await getServerSession(authOptions);
   if (session) redirect("/dashboard");
+  const { error } = await searchParams;
   const callbackUri = process.env.NEXTAUTH_URL
     ? new URL("/api/auth/callback/hackclub", process.env.NEXTAUTH_URL).toString()
     : null;
@@ -20,6 +21,7 @@ export default async function LoginPage() {
         <h1>Back to<br /><em>the bit.</em></h1>
         <p>Sign in with your Hack Club account to save a project and follow its review status.</p>
         <SignInButton />
+        {error && <p role="alert">Sign-in failed. Please try again.</p>}
         <small>MEME MACHINE is a proposed programme. Sign-in does not mean your project or rewards are approved.</small>
         <details className="auth-help">
           <summary>Having trouble signing in?</summary>

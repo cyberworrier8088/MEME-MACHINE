@@ -14,7 +14,7 @@ const baseAdapter = PrismaAdapter(prisma);
 const adapter: Adapter = {
   ...baseAdapter,
   async linkAccount(account: AdapterAccount) {
-    const { access_token, refresh_token, id_token, token_type, ...safeAccount } = account;
+    const { access_token, refresh_token, id_token, token_type, created_at, ...safeAccount } = account as AdapterAccount & { created_at?: number };
     if (!baseAdapter.linkAccount) return null;
     return baseAdapter.linkAccount(safeAccount);
   },
@@ -49,28 +49,6 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider !== "hackclub" || !account.access_token || !user.id) return false;
-      const response = await fetch("https://auth.hackclub.com/api/v1/me", {
-        headers: { Authorization: `Bearer ${account.access_token}` },
-        cache: "no-store",
-      });
-      if (!response.ok) return false;
-      const result = (await response.json()) as {
-        identity?: { id?: string; slack_id?: string; verification_status?: string; ysws_eligible?: boolean; first_name?: string; last_name?: string; primary_email?: string; birthday?: string };
-      };
-      const identity = result.identity;
-      if (!identity?.id) return false;
-      await prisma.user.update({
-        where: { id: user.id },
-        data: {
-          identityId: identity.id,
-          slackId: identity.slack_id,
-          verification: identity.verification_status,
-          eligible: identity.ysws_eligible,
-          birthday: identity.birthday ? new Date(identity.birthday) : null,
-          name: [identity.first_name, identity.last_name].filter(Boolean).join(" ") || user.name,
-          email: identity.primary_email || user.email,
-        },
-      });
       return true;
     },
     async session({ session, user }) {
@@ -88,5 +66,32 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
-  pages: { signIn: "/login" },
+  events: {
+    async signIn({ user, account }) {
+      if (account?.provider !== "hackclub" || !account.access_token || !user.id) return;
+      const response = await fetch("https://auth.hackclub.com/api/v1/me", {
+        headers: { Authorization: `Bearer ${account.access_token}` },
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+      const result = (await response.json()) as {
+        identity?: { id?: string; slack_id?: string; verification_status?: string; ysws_eligible?: boolean; first_name?: string; last_name?: string; primary_email?: string; birthday?: string };
+      };
+      const identity = result.identity;
+      if (!identity?.id) return;
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          identityId: identity.id,
+          slackId: identity.slack_id,
+          verification: identity.verification_status,
+          eligible: identity.ysws_eligible,
+          birthday: identity.birthday ? new Date(identity.birthday) : null,
+          name: [identity.first_name, identity.last_name].filter(Boolean).join(" ") || user.name,
+          email: identity.primary_email || user.email,
+        },
+      });
+    },
+  },
+  pages: { signIn: "/login", error: "/login" },
 };
