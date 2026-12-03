@@ -76,7 +76,10 @@ export const authOptions: NextAuthOptions = {
     async session({ session, user }) {
       if (session.user) {
         session.user.id = user.id;
-        const member = await prisma.user.findUnique({ where: { id: user.id }, select: { identityId: true, eligible: true } });
+        const member = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { identityId: true, eligible: true, verification: true, birthday: true },
+        });
         session.user.role = organizerIdentities.has(member?.identityId ?? "") ? "organizer" : "participant";
         session.user.eligible = member?.eligible ?? null;
         session.user.verification = member?.verification ?? null;
