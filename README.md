@@ -2,6 +2,8 @@
 
 Full stack programme site: Next.js App Router, TypeScript, PostgreSQL, Prisma, and Hack Club Auth.
 
+See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the product status, boundaries, and engineering rules.
+
 ## Local setup
 
 1. Install Node.js 20.9 or newer and PostgreSQL.
