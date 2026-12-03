@@ -1,0 +1,71 @@
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.auth-shell {
+  min-height: 100svh;
+  padding-block: 36px 28px;
+}
+
+.auth-card {
+  width: min(500px, 100%);
+  padding: clamp(28px, 5vw, 48px);
+}
+
+.auth-card h1 {
+  font-size: clamp(56px, 8vw, 68px);
+  line-height: 0.92;
+}
+
+.auth-card > small {
+  padding-top: 16px;
+  border-top: 1px solid #d8d3c8;
+}
+
+.auth-help {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #d8d3c8;
+}
+
+.auth-help summary {
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-help[open] summary {
+  margin-bottom: 12px;
+}
+
+.auth-help p {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.auth-help code {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 11px 12px;
+  border: 1px solid #b8d2c0;
+  background: #e8f4eb;
+  font: 10px/1.6 'DM Mono', monospace;
+}
+
+.sign-in {
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.sign-in:hover {
+  background-color: #363532;
+}
+
+@media (max-width: 760px) {
+  .auth-shell {
+    padding-block: 22px;
+  }
+}
