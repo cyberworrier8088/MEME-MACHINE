@@ -2,23 +2,55 @@ import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-const prompts = ["a meme search engine", "a deeply unserious CLI", "a browser extension", "a tiny multiplayer game", "a soundboard with lore", "something nobody has named yet"];
+const ideas = [
+  ["01", "A searchable meme archive", "Make the joke easy to find again."],
+  ["02", "A game for the group chat", "Turn a running bit into something playable."],
+  ["03", "A browser tool with one job", "Fix a small, familiar internet annoyance."],
+];
 
 export default async function Home() {
   const session = await getServerSession(authOptions);
-  return <>
-    <div className="notice"><i /> PROGRAMME CONCEPT · SPONSOR APPROVAL PENDING <span>BUILD SOMETHING SILLY. MAKE IT WORK.</span></div>
-    <header className="nav wrap"><Link className="wordmark" href="/"><b>M</b> MEME MACHINE</Link><nav><a href="#how">The deal</a><a href="#ideas">Idea pile</a><a className="nav-cta" href={session ? "/dashboard" : "/login"}>{session ? "Your work ↗" : "Sign in ↗"}</a></nav></header>
+  const memberHref = session ? "/dashboard" : "/login";
+
+  return <div className="home-page">
+    <header className="home-nav home-wrap">
+      <Link className="home-brand" href="/">MEME MACHINE<span>INDEPENDENT PROGRAMME PROPOSAL</span></Link>
+      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#ideas">Project ideas</a><Link href="/status">Programme status</Link></nav>
+      <Link className="home-nav-cta" href={memberHref}>{session ? "Open dashboard" : "Member sign in"}<span>↗</span></Link>
+    </header>
+
     <main>
-      <section className="hero wrap"><div className="hero-copy"><p className="eyebrow">INTERNET CULTURE, MEET THE TERMINAL <span>⌁</span></p><h1>Turn memes<br />into <em>machines</em><strong>.</strong></h1><p className="lede">That one joke living in your head? Give it a search bar, a high score, or a suspiciously good settings page.</p><div className="actions"><Link className="button dark" href="#how">Get the idea <span>↓</span></Link><Link className="text-link" href="#ideas">Steal a prompt ↗</Link></div><p className="hero-foot">✳ &nbsp; A proposed You Ship, We Ship programme<br />&nbsp;&nbsp;&nbsp;&nbsp;for software inspired by internet culture.</p></div>
-        <div className="hero-art"><div className="art-top"><span>MM_001.EXE</span><span>RUNNING ON LULZ</span></div><svg className="hero-bot" viewBox="0 0 440 360" role="img" aria-labelledby="bot-title bot-desc"><title id="bot-title">The meme machine</title><desc id="bot-desc">A goofy little robot turns an internet joke into working software.</desc><ellipse cx="218" cy="330" rx="113" ry="9" fill="#1c1c1b" opacity=".12"/><path d="M183 302v32m75-32v32m-19-1h31m-100 0h31" fill="none" stroke="#1c1c1b" strokeWidth="10" strokeLinecap="round"/><path d="M111 197H73l-20 17m275-17h38l24 22" fill="none" stroke="#1c1c1b" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/><circle cx="51" cy="215" r="12" fill="#ff5c35" stroke="#1c1c1b" strokeWidth="6"/><circle cx="390" cy="220" r="12" fill="#ff5c35" stroke="#1c1c1b" strokeWidth="6"/><rect x="348" y="225" width="78" height="57" rx="5" transform="rotate(9 348 225)" fill="#f3f0e8" stroke="#1c1c1b" strokeWidth="6"/><text x="386" y="258" textAnchor="middle" fill="#1c1c1b" fontSize="10" fontWeight="700" fontFamily="DM Mono, monospace" transform="rotate(9 386 258)">IT WORKS!</text><rect x="134" y="257" width="170" height="55" rx="17" fill="#ff5c35" stroke="#1c1c1b" strokeWidth="8"/><path d="M156 272h126" stroke="#ff8a6b" strokeWidth="4" strokeLinecap="round"/><rect x="86" y="71" width="268" height="207" rx="40" fill="#f8c84b" stroke="#1c1c1b" strokeWidth="9"/><path d="M111 91q20-11 44-10" fill="none" stroke="#ffe28a" strokeWidth="5" strokeLinecap="round"/><rect x="107" y="94" width="226" height="151" rx="27" transform="rotate(1 220 169)" fill="#d9efdf" stroke="#1c1c1b" strokeWidth="7"/><circle cx="165" cy="158" r="9" fill="#1c1c1b"/><path d="M265 157q14-12 27 0m-126 30q34 31 70 1" fill="none" stroke="#1c1c1b" strokeWidth="8" strokeLinecap="round"/><circle cx="141" cy="185" r="5" fill="#ff9b82"/><circle cx="298" cy="185" r="5" fill="#ff9b82"/><path d="M220 72V46" stroke="#1c1c1b" strokeWidth="8" strokeLinecap="round"/><circle cx="220" cy="38" r="11" fill="#ff5c35" stroke="#1c1c1b" strokeWidth="6"/><path d="M75 137l8 12m-8-12-12 7m12-7 1-14m-1 14 13-1" stroke="#ff5c35" strokeWidth="2" strokeLinecap="round"/><g transform="rotate(-8 69 279)"><rect x="43" y="260" width="53" height="32" rx="16" fill="#ff9b82" stroke="#1c1c1b" strokeWidth="1.5"/><text x="69" y="280" textAnchor="middle" fill="#1c1c1b" fontSize="10" fontWeight="700" fontFamily="DM Mono, monospace">404</text></g><g transform="rotate(-8 362 91)"><rect x="340" y="75" width="48" height="31" rx="15" fill="#f3f0e8" stroke="#1c1c1b" strokeWidth="1.5"/><text x="364" y="95" textAnchor="middle" fill="#1c1c1b" fontSize="10" fontWeight="700" fontFamily="DM Mono, monospace">LOL</text></g></svg><div className="art-caption">YOUR IDEA <b>→</b> FULLY OPERATIONAL BIT</div></div></section>
-      <div className="ticker">BUILD A THING <b>✳</b> SHIP A THING <b>✳</b> MAKE THE GROUP CHAT PROUD <b>✳</b> BUILD A THING <b>✳</b> SHIP A THING <b>✳</b></div>
-      <section id="how" className="intro wrap"><div className="section-label">01 / THE DEAL <i/></div><div><h2>Not another meme page.<br /><span>A meme with a commit history.</span></h2><p>MEME MACHINE is a proposed YSWS: <b>You Ship, We Ship.</b> Build an original, working software project inspired by a meme or internet culture. The programme reviews your work; if approved and funded, it ships a reward.</p><p>It can be tiny. It can be weird. It just has to work, be yours, and make somebody say “wait, you built that?”</p></div><span className="doodle">(ง'̀-'́)ง</span></section>
-      <section className="steps"><div className="wrap"><div className="section-label light">02 / FROM “WHAT IF” TO “IT SHIPS” <i/></div><div className="steps-grid"><article><small>01</small><h3>Pick a bit</h3><p>Find a joke, format, or corner of internet culture to make more useful, playable, or delightfully weird.</p></article><article><small>02</small><h3>Make it real</h3><p>Build software somebody can use. A tiny, finished project beats a giant idea that never ships.</p></article><article><small>03</small><h3>Show your work</h3><p>Share a repo, a working demo, and a short build log so a human reviewer can follow along.</p></article><article><small>04</small><h3>Get reviewed</h3><p>Reviewers check your project and eligible work. Rewards depend on final approved programme rules.</p></article></div></div></section>
-      <section id="ideas" className="ideas wrap"><div className="ideas-head"><div><div className="section-label">03 / OPEN A NEW TAB <i/></div><h2>What could<br />you <em>make?</em></h2></div><p>No official list of “correct” memes. Find a bit you like and build software around it.</p></div><div className="idea-board"><div className="sticker yellow">IDEA<br />GENERATOR ✳</div><div className="idea-list">{prompts.map((prompt, index) => <div key={prompt}><small>0{index + 1}</small><b>{prompt}</b><span>↗</span></div>)}</div><div className="sticker pink">SHIP<br />THE BIT ↗</div><span className="shrug">¯\_(ツ)_/¯</span></div></section>
-      <section className="reward wrap"><div className="reward-card"><div className="stamp">REWARDS<br />TBD*</div><div><div className="section-label">05 / THE “WE SHIP” PART <i/></div><h2>Good work deserves<br />a little <em>something.</em></h2><p>The proposal includes a small sticker collection and shop credit called LOLBite. Those are ideas, not promises. Rates, products, budgets, eligibility, and shipping need sponsor approval first.</p><Link href="/status" className="text-link">See what’s confirmed ↓</Link></div><small>* NOT A LIVE REWARD OFFER</small></div></section>
-      <section className="final"><p>HAVE A BIT THAT NEEDS<br />TO BECOME A THING?</p><h2>Go make it<br /><em>real.</em></h2><Link className="button cream" href={session ? "/dashboard" : "/login"}>{session ? "Open your work ↗" : "Sign in with Hack Club ↗"}</Link><small>NO DEADLINE OR REWARD PROMISE YET. WE’LL POST THEM WHEN THEY’RE REAL.</small></section>
+      <section className="home-hero home-wrap">
+        <div className="home-hero-copy">
+          <p className="home-kicker"><i/> A PROPOSED YOU SHIP, WE SHIP PROGRAMME</p>
+          <h1>A meme is<br/>a <em>starting point.</em></h1>
+          <p className="home-lede">Build an original, working software project around a joke, format, or corner of internet culture.</p>
+          <div className="home-actions"><Link className="home-button" href="#how">See how it works <span>↓</span></Link><Link className="home-text-link" href={memberHref}>{session ? "Your projects" : "Sign in"} ↗</Link></div>
+        </div>
+        <div className="home-route" aria-label="The programme in three steps">
+          <p className="home-route-label">THE SHORT VERSION <span>01—03</span></p>
+          <div><small>01 / FIND IT</small><h2>Pick a bit.</h2><p>Start with something from internet culture.</p></div>
+          <div><small>02 / BUILD IT</small><h2>Make it work.</h2><p>Ship a small, original software project.</p></div>
+          <div><small>03 / SHOW IT</small><h2>Share the proof.</h2><p>Bring a repo, a demo, and your build notes.</p></div>
+        </div>
+      </section>
+
+      <section className="home-principle" id="how"><div className="home-wrap home-principle-inner">
+        <p className="home-kicker">01 / THE POINT</p><h2>Not another meme page.<br/><span>A meme with a commit history.</span></h2>
+        <p>MEME MACHINE is a proposal for a YSWS. The idea is simple: make internet culture into software someone can actually use, play, or break.</p>
+      </div></section>
+
+      <section className="home-ideas home-wrap" id="ideas">
+        <div className="home-section-heading"><div><p className="home-kicker">02 / A FEW PLACES TO START</p><h2>Make the bit<br/>do something.</h2></div><p>These are prompts, not a checklist. Pick a small idea you care about and make it yours.</p></div>
+        <div className="home-idea-list">{ideas.map(([number, title, detail]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{detail}</p><b aria-hidden="true">↗</b></article>)}</div>
+      </section>
+
+      <section className="home-status"><div className="home-wrap home-status-inner">
+        <div><p className="home-kicker">PROGRAMME STATUS <span>NOT OPEN</span></p><h2>The proposal is still<br/>waiting on approval.</h2></div>
+        <div><p>Rewards, eligibility, budget, review rules, and shipping are not confirmed. Sign-in only verifies your Hack Club account; it does not approve a project or promise a reward.</p><Link href="/status">Read what’s confirmed <span>↗</span></Link></div>
+      </div></section>
     </main>
-    <footer className="wrap"><div><Link className="wordmark" href="/"><b>M</b> MEME MACHINE</Link><span>Turn memes into machines.</span><span>AN INDEPENDENT PROGRAMME PROPOSAL</span></div><small>© MEME MACHINE · CONCEPT PREVIEW <span>NOT AN OFFICIAL HACK CLUB PROGRAMME</span><Link href="/status">STATUS</Link></small></footer>
-  </>;
+
+    <footer className="home-footer home-wrap"><Link className="home-brand" href="/">MEME MACHINE<span>TURN MEMES INTO MACHINES</span></Link><p>Independent programme proposal · Not an official Hack Club programme</p></footer>
+  </div>;
 }

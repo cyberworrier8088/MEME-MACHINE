@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./styles.css";
 import "./auth.css";
+import "./home.css";
 
 export const metadata: Metadata = {
   title: "MEME MACHINE — Turn memes into machines",
