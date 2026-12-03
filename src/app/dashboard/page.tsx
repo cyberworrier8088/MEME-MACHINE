@@ -27,7 +27,7 @@ export default async function Dashboard() {
 
   return <main className="dashboard-shell">
     <header className="dash-nav">
-      <Link className="wordmark" href="/"><b>M</b> MEME MACHINE</Link>
+      <Link className="site-brand" href="/">MEME MACHINE</Link>
       <nav aria-label="Dashboard navigation"><Link href="/status">Programme status</Link><span>{session.user.name ?? "Builder"}</span><SignOutButton /></nav>
     </header>
     <div className="dashboard wrap">

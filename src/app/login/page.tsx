@@ -14,15 +14,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="auth-shell">
-      <Link href="/" className="wordmark"><b>M</b> MEME MACHINE</Link>
-      <section className="auth-card">
-        <span className="auth-mark">MM / LOGIN</span>
-        <p className="section-label">MEMBERS’ WORKBENCH</p>
-        <h1>Back to<br /><em>the bit.</em></h1>
-        <p>Sign in with your Hack Club account to save a project and follow its review status.</p>
+      <header className="site-top auth-wrap"><Link className="site-brand" href="/">MEME MACHINE</Link><span>MEMBER ACCESS / 01</span></header>
+      <div className="auth-layout auth-wrap">
+        <section className="auth-intro"><p className="auth-mark">THE MEMBER WORKBENCH</p><h1>Make the bit<br /><em>real.</em></h1><p>Sign in with your Hack Club account to save a project and follow its preview status.</p><Link href="/" className="auth-back">← Back to MEME MACHINE</Link></section>
+        <section className="auth-card">
+        <p className="auth-kicker">HACK CLUB ACCOUNT</p>
         <SignInButton />
-        {error && <p role="alert">Sign-in failed. Please try again.</p>}
-        <small>MEME MACHINE is a proposed programme. Sign-in does not mean your project or rewards are approved.</small>
+        {error && <p className="auth-error" role="alert">Sign-in failed. Please try again.</p>}
+        <small>MEME MACHINE is a proposal. Signing in does not approve a project or promise a reward.</small>
         <details className="auth-help">
           <summary>Having trouble signing in?</summary>
           <p>Hack Club Auth must have this exact callback URL registered:</p>
@@ -32,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p>The scheme, host, port, and path must all match.</p>
         </details>
       </section>
-      <Link href="/" className="back-link">← Back to the front page</Link>
+      </div>
     </main>
   );
 }
