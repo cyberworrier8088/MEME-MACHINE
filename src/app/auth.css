@@ -110,6 +110,22 @@
   padding: 17px 19px;
   border: 1px solid #c9c3b6;
   background: var(--paper);
+  animation: dashboard-enter .45s both;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-stats article:hover {
+  transform: translateY(-3px);
+  box-shadow: 3px 4px 0 #1c1c1b20;
+}
+
+.dashboard-stats article:nth-child(2) { animation-delay: 60ms; }
+.dashboard-stats article:nth-child(3) { animation-delay: 120ms; }
+.dashboard-stats article:nth-child(4) { animation-delay: 180ms; }
+
+@keyframes dashboard-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .dashboard-stats small,
@@ -190,6 +206,11 @@
 .project-list article {
   align-items: flex-start;
   padding: 22px;
+  transition: background-color .18s ease;
+}
+
+.project-list article:hover {
+  background: #faf8f2;
 }
 
 .project-copy {
